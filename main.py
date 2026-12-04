@@ -1,16 +1,24 @@
 
-from analyzer import *
-from recognizer import *
+from analyzer import GameAnalyzer
+from recognizer import GameRecognizer
 from controller import GameController
 
-def main():
-    print("PUBG AI Lab")
-    print("Initializing AI systems...")
 
-    controller = GameController()
+class PUBGAILab:
+    def __init__(self):
+        self.analyzer = GameAnalyzer()
+        self.recognizer = GameRecognizer()
+        self.controller = GameController()
 
-    print("Controller:", "Ready")
-    print("AI Lab initialized successfully")
+    def analyze_frame(self, image_data):
+        analysis = self.analyzer.analyze_screen(image_data)
+
+        if analysis["status"] != "analyzed":
+            return analysis
+
+        return self.recognizer.recognize(analysis)
+
 
 if __name__ == "__main__":
-    main()
+    bot = PUBGAILab()
+    print("PUBG AI Lab systems connected")
